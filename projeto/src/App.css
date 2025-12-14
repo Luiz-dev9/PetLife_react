@@ -1,0 +1,510 @@
+/* ====================================
+   1. RESET E VARIAVEIS GLOBAIS (PROFISSIONAL) 
+==================================== */
+:root {
+    /* Paleta moderna */
+    --primary-color: #00bce1;
+    --primary-dark: #009fc1;
+
+    --neutral-900: #1a1a1a;
+    --neutral-700: #444;
+    --neutral-500: #666;
+    --neutral-200: #e5e5e5;
+    --neutral-100: #f7f7f7;
+
+    --shadow-sm: 0 2px 6px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+    --shadow-lg: 0 8px 20px rgba(0,0,0,0.18);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+
+    --header-height: 4rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+body {
+    background: var(--neutral-100);
+    color: var(--neutral-700);
+    line-height: 1.6;
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #00bce1;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0;
+    color: #eee;
+}
+
+.hamburger-button {
+    display: none; /* Esconde por padrão em desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001; 
+}
+
+.hamburger-button .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: #ffffff;
+    transition: all 0.3s ease-in-out;
+}
+
+nav button{
+    background-color: #00bce1;
+    padding: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #000000;
+    border: none;
+}
+
+
+@media (max-width: 768px) { /* Ponto de quebra para mobile */
+    /* Torna o botão hambúrguer visível em mobile */
+    .hamburger-button {
+        display: block; 
+    }
+
+    /* Oculta a nav em mobile por padrão e a posiciona para o menu hambúrguer */
+    .menu-mobile {
+        display: flex;
+        flex-direction: column;
+        position: absolute; 
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #fff; 
+        box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+        transform: translateX(-100%); /* Esconde a nav para a esquerda */
+        transition: transform 0.3s ease-in-out;
+        z-index: 1000;
+        padding: 20px 0;
+    }
+
+    /* Estilo para quando o menu está aberto */
+    .menu-mobile.open {
+        transform: translateX(0); /* Move para a posição visível */
+    }
+    
+    .menu-mobile button {
+        padding: 15px 20px;
+        width: 100%;
+        text-align: left;
+        border: none;
+        background: none;
+        cursor: pointer;
+        border-bottom: 1px solid #eee;
+    }
+}
+
+/* Estilos para Desktop (acima de 768px) */
+@media (min-width: 769px) {
+    .menu-mobile {
+        /* Garante que a nav apareça como uma barra normal em desktop */
+        display: flex;
+        flex-direction: row;
+        position: static;
+        transform: none; /* Remove transformações de mobile */
+        /* Estilos de desktop para os botões */
+    }
+
+    .menu-mobile button {
+        margin-left: 10px;
+        /* Estilos específicos de botão para desktop */
+    }
+
+}
+
+footer {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 1rem 2rem;
+    text-align: center;
+    font-weight: bold;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+}
+
+footer h2{
+    font-size: 16px;
+}
+
+
+.lista-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    padding: 0 2rem;
+    margin-bottom: 120px;
+}
+
+.card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: 0.35s ease;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    transition: 0.35s ease;
+}
+
+.card:hover img {
+    transform: scale(1.03);
+}
+
+.card h3 {
+    font-size: 1.4rem;
+    color: var(--neutral-900);
+}
+
+.card p {
+    color: var(--neutral-500);
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+/* Botões do projeto */
+.card button,
+.adotaPets button {
+    background: var(--primary-color);
+    border: none;
+    padding: 12px 20px;
+    color: #fff;
+    border-radius: var(--radius-sm);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    text-transform: uppercase;
+}
+
+.card button:hover,
+.adotaPets button:hover {
+    background: var(--primary-dark);
+    transform: scale(1.04);
+    box-shadow: var(--shadow-md);
+}
+
+/* ====================================
+   4. SEÇÃO ADOTA PETS
+==================================== */
+.adotaPets {
+    background: var(--primary-color);
+    padding: 40px 20px;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.adotaPets h2 {
+    font-size: 2.1rem;
+    letter-spacing: 1px;
+}
+
+/* ====================================
+   5. FORMULÁRIOS – CLEAN & PROFISSIONAL
+==================================== */
+
+/* ====================================
+   6. RESPONSIVIDADE
+==================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 0.6rem;
+        width: 100%;
+        margin-top: 0.6rem;
+    }
+
+    nav button {
+        width: 100%;
+        padding: 0.8rem 1rem;
+    }
+
+    .lista-cards {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+
+    footer {
+        padding: 0.8rem 1rem;
+    }
+}
+
+
+.avaliacao {
+    margin: 30px auto;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-family: Arial, sans-serif;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: none;
+    height: 120px;
+}
+
+button {
+    padding: 10px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005fcc;
+}
+
+.lista-comentarios {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+.lista-comentarios {
+    display: flex;
+    flex-wrap: wrap;          
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.comentario {
+    background: #ffffff;
+    padding: 14px 16px;
+    width: 100px;
+    border-radius: 8px;
+    border: 1px solid #000000;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    width: calc(50% - 8px);
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comentario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Nome do usuário */
+.comentario strong {
+    font-size: 14px;
+    color: #333;
+}
+
+/* Data */
+.comentario small {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Texto do comentário */
+.comentario p {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #444;
+}
+
+
+.adotar-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.titulo-pet {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #1f2937;
+}
+
+.adotar-conteudo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* Galeria */
+.pet-galeria img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #d1d5db;
+  border-radius: 50%;
+}
+
+.dot.active {
+  background: #2563eb;
+}
+
+/* Detalhes */
+.pet-detalhes p {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #374151;
+}
+
+.pet-detalhes strong {
+  color: #111827;
+}
+
+.pet-detalhes hr {
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Formulário */
+.form-adocao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-adocao input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.form-adocao input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.form-adocao button {
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-adocao button:hover {
+  background: #15803d;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .adotar-conteudo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  position: relative;
+}
+
+/* Pet adotado */
+.card-adotado {
+  opacity: 0.6;
+}
+
+/* Badge */
+.badge-adotado {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #16a34a;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Botão */
+.btn-adotar {
+  background: var(--primary-color);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-adotar:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+
+.infomracoes{
+    margin-top: 10px;
+    display: flex;
+}
